@@ -50,6 +50,13 @@
         canvas.width = W;
         canvas.height = H;
 
+        window.addEventListener('resize', () => {
+            W = parseFloat(getComputedStyle(canvas).width.replace('px', ''));
+            H = parseFloat(getComputedStyle(canvas).height.replace('px', ''));
+            canvas.width = W;
+            canvas.height = H;
+        })
+
         /** @type {CanvasRenderingContext2D} */
         let ctx = canvas.getContext("2d");
         ctx.globalCompositeOperation = "lighter";
@@ -122,24 +129,12 @@
             }
         }
 
-        function initParticleSystem() {
-            for (let i = 0; i < particleCount; i++) {
-                let p = new Particle();
-                particles.push(p);
-                p.draw();
-            }
-        }
-
 
         let then = Date.now();
-        function updateDelta() {
+        function animateParticles() {
             let now = Date.now();
             deltaTime = (now - then) / 1000;
             then = now;
-        }
-
-        function animateParticles() {
-            updateDelta();
             ctx.clearRect(0, 0, W, H);
             for (let p of particles) {
                 p.move();
@@ -148,7 +143,13 @@
             requestAnimationFrame(animateParticles);
         }
 
-        initParticleSystem();
+
+        for (let i = 0; i < particleCount; i++) {
+            let p = new Particle();
+            particles.push(p);
+            p.draw();
+        }
+
         animateParticles();
     }
 })();

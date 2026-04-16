@@ -40,7 +40,7 @@ a[href^=http]/* not relative */:not(.hideext):not(.hideext a):hover::after,
 	a[href^=http]/* not relative */:not(.hideext):not(.hideext a):active::after {
 	transition-delay: .1s;
 	opacity: 1;
-	transform: translateY(-4px);
+	transform: translateY(-1px);
 }
 
 #root {
